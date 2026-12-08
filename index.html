@@ -570,16 +570,35 @@
     }
 
     function getSubject() {
-      if (role === 'odoo') return 'Application for Odoo Developer Position';
-      return 'Application for Python Backend Developer Position';
+      if (role === 'odoo') return 'Odoo Developer Application - Mohammad Arham';
+      return 'Python Backend Engineer Application - Mohammad Arham';
     }
 
     function getBody() {
       const name = getName();
       if (role === 'odoo') {
-        return `Dear ${name},\n\nI'm writing to apply for the Odoo Developer role. I have 2 years of experience building and customizing Odoo ERP solutions (v12/v16/v18) using Python, the ORM, and QWeb.\n\nAt Binary Semantics Ltd., I've delivered custom Odoo modules, integrated third-party APIs (PAN, DL, Google Maps), built config-driven Airflow ETL pipelines, and deployed containerized services on AWS EC2 — cutting database size by 60% via an S3 migration.\n\nMy resume is attached. I'd welcome the opportunity to discuss how I can contribute to your team.\n\nBest regards,\nMohammad Arham\nOdoo / Python Developer\n+91 9557385029`;
+        return `Dear ${name},
+
+I’m applying for the Odoo Developer role. I have 2 years and 3 months of experience building custom modules for Odoo 12, 16, and 18 at Binary Semantics Ltd., using Python, the Odoo ORM, and QWeb.
+
+One project brought live GPS tracking to Odoo and a customer portal so logistics teams and customers could follow trips in real time.
+
+Please see my resume for more details. I’d welcome the chance to discuss the role.
+
+Best regards,
+Mohammad Arham
++91 9557385029
+https://portfolio.mohdarham.in/`;
       }
-      return `Dear ${name},\n\nI'm writing to apply for the Python Backend Engineer role. I have 2 years of experience building scalable backend systems, REST APIs, and automated data pipelines.\n\nAt Binary Semantics Ltd., I've built async FastAPI/Flask services with sub-50ms p95 latency, designed Airflow ETL pipelines replicating PostgreSQL to AWS Athena/Redshift in near real-time, migrated storage to S3 (cutting database size by 60%), and integrated Rasa NLU chatbots via REST webhooks.\n\nMy resume is attached. I'd welcome the opportunity to discuss how I can contribute to your team.\n\nBest regards,\nMohammad Arham\nPython Backend Engineer\n+91 9557385029`;
+      return `Dear ${name},
+
+I’m applying for the Python Backend Engineer role. I have 2 years and 3 months of experience at Binary Semantics Ltd., where I build APIs with FastAPI and Flask. I also moved file storage to AWS S3, cutting our PostgreSQL database size by about 60%.
+
+Thank you for reviewing my resume.
+
+Best regards,
+Mohammad Arham
++91 9557385029`;
     }
 
     function refresh() {
@@ -619,7 +638,7 @@
       }
       if (role !== 'custom') {
         try {
-          const fileName = role === 'odoo' ? 'arham_odoo_2y.pdf' : 'arham_python_2y.pdf';
+          const fileName = role === 'odoo' ? 'arham_odoo_2y.pdf' : 'arham_python_2y_3m.pdf';
           const response = await fetch(`./${fileName}`);
           if (response.ok) {
             const blob = await response.blob();

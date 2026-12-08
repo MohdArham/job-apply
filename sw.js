@@ -1,9 +1,9 @@
-const CACHE = 'job-apply-v14';
+const CACHE = 'job-apply-v15';
 const ASSETS = [
   './index.html',
   './manifest.json',
   './arham_odoo_2y.pdf',
-  './arham_python_2y.pdf'
+  './arham_python_2y_3m.pdf'
 ];
 
 self.addEventListener('install', e => {
