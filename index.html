@@ -182,13 +182,6 @@
       gap: 8px;
     }
 
-    .send-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-
     .role-btn {
       padding: 12px 6px;
       border-radius: 12px;
@@ -251,19 +244,14 @@
     }
 
     .role-btn.send-btn {
+      width: 100%;
+      margin-top: 8px;
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
 
-    .role-btn.whatsapp-btn {
-      background: #25D366;
-      color: #fff;
-      border-color: #25D366;
-    }
-
-    .role-btn.send-btn:active,
-    .role-btn.whatsapp-btn:active {
+    .role-btn.send-btn:active {
       transform: scale(0.97);
     }
 
@@ -431,10 +419,7 @@
       <button class="role-btn py" onclick="setRole('py', this)">Python</button>
       <button class="role-btn custom" onclick="setRole('custom', this)">Custom</button>
     </div>
-    <div class="send-grid">
-      <button class="role-btn whatsapp-btn" onclick="openWhatsApp()" id="whatsapp-send-btn">💬 WhatsApp</button>
-      <button class="role-btn send-btn" onclick="openGmail()">✉️ Email</button>
-    </div>
+    <button class="role-btn send-btn" onclick="openGmail()">✉️ Email</button>
   </div>
 
   <div class="form">
@@ -452,13 +437,6 @@
         <div class="input-row">
           <input type="email" id="to-email" placeholder="hr@company.com" oninput="refresh()" />
           <button class="paste-btn" onclick="pasteInto('to-email')" title="Paste from clipboard">📋</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Whatsapp Number <span style="color:var(--border)">(optional)</span></label>
-        <div class="input-row">
-          <input type="text" id="wa-number" placeholder="e.g. +91 98765 43210" inputmode="tel" />
-          <button class="paste-btn" onclick="pasteInto('wa-number')" title="Paste from clipboard">📋</button>
         </div>
       </div>
       <div class="field">
@@ -488,13 +466,6 @@
         <div class="input-row">
           <input type="email" id="c-to-email" placeholder="hr@company.com" />
           <button class="paste-btn" onclick="pasteInto('c-to-email')" title="Paste from clipboard">📋</button>
-        </div>
-      </div>
-      <div class="field">
-        <label>Whatsapp Number <span style="color:var(--border)">(optional)</span></label>
-        <div class="input-row">
-          <input type="text" id="c-wa-number" placeholder="e.g. +91 98765 43210" inputmode="tel" />
-          <button class="paste-btn" onclick="pasteInto('c-wa-number')" title="Paste from clipboard">📋</button>
         </div>
       </div>
       <div class="field">
@@ -641,7 +612,6 @@
     }
 
     // Resolve the resume file to attach (manual selection, or auto-fetch the role's PDF).
-    // Shared by both the email and WhatsApp send flows.
     async function resolveResumeFile() {
       const fileInput = document.getElementById('resume-file');
       if (fileInput && fileInput.files.length > 0) {
@@ -665,11 +635,7 @@
       return null;
     }
 
-    function sanitizePhoneNumber(raw) {
-      return raw.replace(/[^\d]/g, '');
-    }
-
-    // One-tap fill from clipboard for recipient email/phone fields — saves a manual
+    // One-tap fill from clipboard for recipient email fields — saves a manual
     // long-press-and-paste on mobile when you've just copied an address off a job listing.
     async function pasteInto(inputId) {
       if (!navigator.clipboard || !navigator.clipboard.readText) {
@@ -812,73 +778,6 @@
       await copyToClipboard(body);
       window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       clearFields();
-    }
-
-    async function openWhatsApp() {
-      const rawPhone = document.getElementById(role === 'custom' ? 'c-wa-number' : 'wa-number').value.trim();
-      if (!rawPhone) { alert('Please enter the recruiter\'s WhatsApp number.'); return; }
-      const phone = sanitizePhoneNumber(rawPhone);
-      if (phone.length < 8) { alert('Please enter a valid WhatsApp number with country code.'); return; }
-
-      let message;
-      if (role === 'custom') {
-        message = document.getElementById('c-body').value.trim();
-        if (!message) { alert('Please write your message body.'); return; }
-      } else {
-        message = getBody();
-      }
-
-      const waBtn = document.getElementById('whatsapp-send-btn');
-      const originalLabel = waBtn.innerHTML;
-
-      // Same lesson as the email flow: run the clipboard copy and the resume fetch
-      // CONCURRENTLY so navigator.share() below still fires while user activation
-      // from the tap is fresh, instead of stacking delays in front of it.
-      const [file, phoneCopied] = await Promise.all([
-        resolveResumeFile(),
-        copyToClipboard(phone)
-      ]);
-      if (phoneCopied) {
-        showToast(`📋 Copied "${phone}" — paste it in WhatsApp's search if needed`);
-      } else {
-        showToast(`⚠️ Couldn't auto-copy number. Number: ${phone}`);
-      }
-
-      // 1. Try to use Web Share API so the resume PDF actually goes along with the message.
-      // WhatsApp has no URL-based way to accept a specific number AND an attachment at once,
-      // so this opens WhatsApp's own share/contact picker — pick the chat there.
-      if (file && canShareFiles()) {
-        const shareData = { files: [file], text: message };
-        if (navigator.canShare(shareData)) {
-          waBtn.innerHTML = "Opening WhatsApp...";
-          waBtn.disabled = true;
-          try {
-            await navigator.share(shareData);
-            waBtn.innerHTML = originalLabel;
-            waBtn.disabled = false;
-            return;
-          } catch (err) {
-            waBtn.innerHTML = originalLabel;
-            waBtn.disabled = false;
-
-            if (err.name === 'AbortError' || err.message.toLowerCase().includes('cancel') || err.message.toLowerCase().includes('abort')) {
-              console.log("Web Share interface dismissed or completed.");
-              return;
-            }
-            console.warn("Web Share failed, falling back to WhatsApp chat link:", err);
-          }
-        } else {
-          console.warn("Web Share refused this share payload (files + text size), falling back to chat link.");
-          showToast("⚠️ Share not supported for this file, opening chat only — attach the resume manually.");
-        }
-      } else {
-        console.warn("No resume file or Web Share unsupported, opening WhatsApp chat only.");
-        showToast("⚠️ Opening chat only — attach the resume manually.");
-      }
-
-      // 2. Fallback: WhatsApp click-to-chat link opens that EXACT number's chat with the
-      // message pre-filled (reliable targeting), but — like mailto — it can't carry a file.
-      window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     }
   </script>
 </body>
