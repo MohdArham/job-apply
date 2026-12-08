@@ -1,4 +1,4 @@
-const CACHE = 'job-apply-v15';
+const CACHE = 'job-apply-v16';
 const ASSETS = [
   './index.html',
   './manifest.json',
