@@ -9,7 +9,7 @@ A lightweight, mobile-first Progressive Web App (PWA) designed to compile and se
 *   **Dynamic Role Selection:** Easily switch between pre-configured templates for **Odoo Developer** and **Python Backend Engineer** positions.
 *   **Sticky Action Bar:** Keeps the role selector and Email button visible at the top as you scroll.
 *   **System Fonts:** Uses your device's fonts and text buttons for common actions.
-*   **Automatic Resume Attachment:** Leverages the native **Web Share API** on mobile devices to open Gmail with the corresponding PDF resume (`arham_odoo_2y.pdf` or `arham_python_2y_3m.pdf`) pre-attached.
+*   **Automatic Resume Attachment:** Leverages the native **Web Share API** on mobile devices to open Gmail with the corresponding PDF resume (`arham_odoo_2y_3m.pdf` or `arham_python_2y_3m.pdf`) pre-attached.
 *   **Smart Clipboard Sync:** Automatically copies the email body to your clipboard (as a backup) and the recipient's "To" address (so you can paste it directly when sharing).
 *   **Desktop Fallback:** Automatically detects desktop browsers and insecure HTTP contexts, falling back to a clean `mailto:` composing workflow with instructions to attach files manually.
 *   **Network-First Service Worker:** Uses a service worker (`sw.js`) with a network-first fallback caching strategy, ensuring your phone always loads the latest resume PDFs and template updates when online.
@@ -23,8 +23,7 @@ A lightweight, mobile-first Progressive Web App (PWA) designed to compile and se
 ├── index.html             # Core application layout, styling, and application logic
 ├── sw.js                  # PWA service worker (handles caching and network requests)
 ├── manifest.json          # PWA metadata configuration
-├── arham_odoo_2y.pdf      # PDF resume for Odoo Developer applications
-├── arham_python_2y.pdf    # Previous Python resume
+├── arham_odoo_2y_3m.pdf   # PDF resume for Odoo Developer applications
 └── arham_python_2y_3m.pdf # PDF resume for Python Backend Engineer applications
 ```
 

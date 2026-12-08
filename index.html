@@ -470,7 +470,7 @@ Mohammad Arham
       }
       if (role !== 'custom') {
         try {
-          const fileName = role === 'odoo' ? 'arham_odoo_2y.pdf' : 'arham_python_2y_3m.pdf';
+          const fileName = role === 'odoo' ? 'arham_odoo_2y_3m.pdf' : 'arham_python_2y_3m.pdf';
           const response = await fetch(`./${fileName}`);
           if (response.ok) {
             const blob = await response.blob();

@@ -1,8 +1,8 @@
-const CACHE = 'job-apply-v16';
+const CACHE = 'job-apply-v17';
 const ASSETS = [
   './index.html',
   './manifest.json',
-  './arham_odoo_2y.pdf',
+  './arham_odoo_2y_3m.pdf',
   './arham_python_2y_3m.pdf'
 ];
 
